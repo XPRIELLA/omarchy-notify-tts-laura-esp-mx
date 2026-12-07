@@ -55,6 +55,40 @@ systemctl --user enable --now notify-tts.service
 omarchy-restart-shell
 ```
 
+## Update
+
+```bash
+omarchy plugin update xpriella.notify-tts
+```
+
+Then re-copy backend scripts if they changed:
+
+```bash
+cp scripts/notify-tts.sh ~/.local/bin/notify-tts.sh
+cp scripts/notify-tts-toggle ~/.local/bin/notify-tts-toggle
+cp scripts/notify-tts-status ~/.config/omarchy/bar/scripts/notify-tts-status
+cp scripts/notify-tts.service ~/.config/systemd/user/notify-tts.service
+chmod +x ~/.local/bin/notify-tts.sh ~/.local/bin/notify-tts-toggle ~/.config/omarchy/bar/scripts/notify-tts-status
+systemctl --user daemon-reload
+systemctl --user restart notify-tts.service
+```
+
+## Uninstall
+
+```bash
+omarchy plugin remove xpriella.notify-tts
+```
+
+Optional: remove backend scripts and service:
+
+```bash
+systemctl --user disable --now notify-tts.service
+rm -f ~/.local/bin/notify-tts.sh ~/.local/bin/notify-tts-toggle
+rm -f ~/.config/omarchy/bar/scripts/notify-tts-status
+rm -f ~/.config/systemd/user/notify-tts.service
+systemctl --user daemon-reload
+```
+
 ## Files
 
 - `BarWidget.qml` - Omarchy bar widget (popup with mode/volume/speed)
