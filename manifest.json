@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "XPRIELLA",
   "license": "MIT",
-  "homepage": "https://github.com/XPRIELLA/omarchy-notify-tts",
+  "homepage": "https://github.com/XPRIELLA/omarchy-notify-tts-laura-esp-mx",
   "description": "Bar widget for notify-tts: mute/unmute, volume and reading speed controls for Piper voice notifications.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },

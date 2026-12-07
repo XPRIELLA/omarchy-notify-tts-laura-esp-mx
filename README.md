@@ -28,7 +28,7 @@ Default model path used by the daemon:
 1. Install the plugin:
 
 ```bash
-omarchy plugin add https://github.com/XPRIELLA/omarchy-notify-tts.git --enable
+omarchy plugin add https://github.com/XPRIELLA/omarchy-notify-tts-laura-esp-mx-laura-esp-mx.git --enable
 ```
 
 2. Install backend scripts and service:
