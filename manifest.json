@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "xpriella.notify-tts",
+  "name": "Notify TTS",
+  "version": "1.0.0",
+  "author": "XPRIELLA",
+  "license": "MIT",
+  "homepage": "https://github.com/XPRIELLA/omarchy-notify-tts",
+  "description": "Bar widget for notify-tts: mute/unmute, volume and reading speed controls for Piper voice notifications.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Notify TTS",
+    "description": "Mute/unmute and control volume/speed for Piper notification voice.",
+    "category": "Audio",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

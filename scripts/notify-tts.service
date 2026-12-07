@@ -1,0 +1,17 @@
+[Unit]
+Description=Notificaciones por voz con Piper TTS
+After=graphical-session.target pipewire.service wireplumber.service dbus.service
+PartOf=graphical-session.target
+Wants=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/notify-tts.sh
+Restart=on-failure
+RestartSec=2
+Environment=PYTHONUNBUFFERED=1
+# avoid noisy crash loops if session bus not ready
+TimeoutStartSec=20
+
+[Install]
+WantedBy=graphical-session.target

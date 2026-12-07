@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MUTE_FILE="$HOME/.cache/notify-tts.muted"
+VOL_FILE="$HOME/.cache/notify-tts.volume"
+SPEED_FILE="$HOME/.cache/notify-tts.speed"
+mkdir -p "$HOME/.cache"
+
+read_vol() {
+  local v
+  v=$(cat "$VOL_FILE" 2>/dev/null || echo 80)
+  [[ "$v" =~ ^-?[0-9]+$ ]] || v=80
+  if (( v < 0 )); then v=0; fi
+  if (( v > 100 )); then v=100; fi
+  echo "$v"
+}
+
+write_vol() {
+  local v="$1"
+  if (( v < 0 )); then v=0; fi
+  if (( v > 100 )); then v=100; fi
+  printf '%s\n' "$v" > "$VOL_FILE"
+  echo "$v"
+}
+
+read_speed() {
+  local v
+  v=$(cat "$SPEED_FILE" 2>/dev/null || echo 100)
+  [[ "$v" =~ ^-?[0-9]+$ ]] || v=100
+  if (( v < 50 )); then v=50; fi
+  if (( v > 200 )); then v=200; fi
+  echo "$v"
+}
+
+write_speed() {
+  local v="$1"
+  if (( v < 50 )); then v=50; fi
+  if (( v > 200 )); then v=200; fi
+  printf '%s\n' "$v" > "$SPEED_FILE"
+  echo "$v"
+}
+
+stop_audio() {
+  # stop current playback; daemon may be mid-speak
+  pkill -f "pw-cat --playback --raw --rate=22050" 2>/dev/null || true
+  pkill -f "piper-tts --model .*es_MX-laura-high.onnx --output-raw" 2>/dev/null || true
+  pkill -f "$HOME/.local/bin/piper --model .*es_MX-laura-high.onnx --output-raw" 2>/dev/null || true
+  pkill -f "piper --model .*es_MX-laura-high.onnx --output-raw" 2>/dev/null || true
+  # legacy names
+  pkill -f "pw-play --rate 22050" 2>/dev/null || true
+}
+
+notify_state() {
+  local muted="$1" vol="$2" speed="$3"
+  if [[ "$muted" == "1" ]]; then
+    notify-send -u low -a "notify-tts" "Voz de notificaciones" "Silenciada · ${vol}% · ${speed}% vel."
+  else
+    notify-send -u low -a "notify-tts" "Voz de notificaciones" "Activa · ${vol}% · ${speed}% vel."
+  fi
+}
+
+case "${1:-}" in
+  "")
+    if [[ -f "$MUTE_FILE" ]]; then
+      rm -f "$MUTE_FILE"
+      vol=$(read_vol); speed=$(read_speed)
+      notify_state 0 "$vol" "$speed"
+    else
+      : > "$MUTE_FILE"
+      stop_audio
+      vol=$(read_vol); speed=$(read_speed)
+      notify_state 1 "$vol" "$speed"
+    fi
+    ;;
+  up)
+    cur=$(read_vol)
+    vol=$(write_vol $((cur + 10)))
+    speed=$(read_speed)
+    notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    ;;
+  down)
+    cur=$(read_vol)
+    vol=$(write_vol $((cur - 10)))
+    speed=$(read_speed)
+    notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    ;;
+  mute)
+    : > "$MUTE_FILE"
+    stop_audio
+    vol=$(read_vol); speed=$(read_speed)
+    notify_state 1 "$vol" "$speed"
+    ;;
+  unmute)
+    rm -f "$MUTE_FILE"
+    vol=$(read_vol); speed=$(read_speed)
+    notify_state 0 "$vol" "$speed"
+    ;;
+  speed-up)
+    cur=$(read_speed)
+    speed=$(write_speed $((cur + 10)))
+    vol=$(read_vol)
+    notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    ;;
+  speed-down)
+    cur=$(read_speed)
+    speed=$(write_speed $((cur - 10)))
+    vol=$(read_vol)
+    notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    ;;
+  speed:*)
+    speed=$(write_speed "${1#speed:}")
+    vol=$(read_vol)
+    notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    ;;
+  *)
+    if [[ "${1}" =~ ^[0-9]+$ ]]; then
+      vol=$(write_vol "$1")
+      speed=$(read_speed)
+      notify_state "$( [[ -f "$MUTE_FILE" ]] && echo 1 || echo 0 )" "$vol" "$speed"
+    else
+      echo "Uso: notify-tts-toggle [up|down|mute|unmute|0-100|speed-up|speed-down|speed:50-200]" >&2
+      exit 2
+    fi
+    ;;
+esac

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+MUTE_FILE="$HOME/.cache/notify-tts.muted"
+VOL_FILE="$HOME/.cache/notify-tts.volume"
+SPEED_FILE="$HOME/.cache/notify-tts.speed"
+vol=$(cat "$VOL_FILE" 2>/dev/null || echo 80)
+speed=$(cat "$SPEED_FILE" 2>/dev/null || echo 100)
+[[ "$vol" =~ ^-?[0-9]+$ ]] || vol=80
+[[ "$speed" =~ ^-?[0-9]+$ ]] || speed=100
+if (( vol < 0 )); then vol=0; fi
+if (( vol > 100 )); then vol=100; fi
+if (( speed < 50 )); then speed=50; fi
+if (( speed > 200 )); then speed=200; fi
+
+if [[ -f "$MUTE_FILE" ]]; then
+  printf '{"text":"󰔊 %s%%","tooltip":"Voz: Off (%s%% · %s%% vel.)","class":"muted"}\n' "$vol" "$vol" "$speed"
+else
+  printf '{"text":"󰔊 %s%%","tooltip":"Voz: On (%s%% · %s%% vel.)","class":"active"}\n' "$vol" "$vol" "$speed"
+fi
