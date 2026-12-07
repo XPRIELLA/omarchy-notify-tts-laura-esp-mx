@@ -20,8 +20,8 @@ Omarchy bar widget for voice notifications (Piper TTS).
 Default model path used by the daemon:
 
 ```text
-~/.local/share/piper-voices/es_MX-laura-high.onnx
-```
+[https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/es_MX-laura-high.onnx
+https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/es_MX-laura-high.onnx.json]```
 
 ## Install
 
