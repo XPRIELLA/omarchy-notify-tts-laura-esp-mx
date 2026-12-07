@@ -21,7 +21,8 @@ Default model path used by the daemon:
 
 ```text
 [https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/es_MX-laura-high.onnx
-https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/es_MX-laura-high.onnx.json]```
+https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/es_MX-laura-high.onnx.json]
+```
 
 ## Install
 
