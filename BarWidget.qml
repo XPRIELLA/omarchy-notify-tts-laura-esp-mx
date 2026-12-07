@@ -7,7 +7,7 @@ import qs.Ui
 
 Panel {
   id: root
-  moduleName: "local.notify-tts"
+  moduleName: "xpriella.notify-tts"
   manageIpc: false
 
   property bool muted: false
@@ -26,8 +26,8 @@ Panel {
   readonly property string speedFile: home + "/.cache/notify-tts.speed"
   readonly property string toggleCmd: home + "/.local/bin/notify-tts-toggle"
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: vertical ? root.barSize : button.implicitWidth
+  implicitHeight: vertical ? button.implicitHeight : root.barSize
 
   function clampVolume(v) {
     var n = Number(v)
@@ -141,7 +141,9 @@ Panel {
 
   BarIconButton {
     id: button
-    anchors.fill: parent
+    anchors.centerIn: parent
+    width: root.vertical ? root.barSize : implicitWidth
+    height: root.vertical ? implicitHeight : root.barSize
     bar: root.bar
     text: root.iconText
     tooltipText: root.statusText
