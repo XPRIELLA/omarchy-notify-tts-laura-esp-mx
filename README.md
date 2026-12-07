@@ -2,6 +2,8 @@
 
 Omarchy bar widget for voice notifications (Piper TTS).
 
+![Notify TTS popup](docs/screenshot.png)
+
 - Toggle mute/unmute (`Modo`: On/Off)
 - Volume slider (0-100%)
 - Reading speed slider (50-200%)
